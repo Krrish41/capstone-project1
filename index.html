@@ -2,32 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Capstone Project 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Krrish - Capstone Project 1</title>
+    <meta name="description" content="A personal page by Krrish, made as a first HTML and CSS project." />
+    <link rel="icon" href="./images/cloud.png" />
     <link href="./style.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
-      rel="stylesheet"
-    />
+    <!-- print first, so that a slow font server doesn't hold up the page -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,300..900&family=Montserrat:wght@400;700&family=Sacramento&display=swap">
   </head>
   <body>
     <section>
       <div class="div-one">
         <div class="sub-div-one">
-          <img src="./images/cloud.png" alt="cloud" class="svg-cloud" />
+          <img src="./images/cloud.png" alt="" class="svg-cloud" />
         </div>
         <div class="sub2-div-one">
           <h1>I'm Krrish.</h1>
@@ -35,11 +22,11 @@
             a <span class="under-line">pro</span>grammer.
           </h2>
         </div>
-        <img src="./images/cloud.png" alt="cloud" class="svg-cloud2" />
+        <img src="./images/cloud.png" alt="" class="svg-cloud2" />
         <div>
           <img
             src="./images/man-computer.png"
-            alt="man on computer"
+            alt="Drawing of a man at a computer"
             class="man-computer"
           />
         </div>
@@ -49,7 +36,7 @@
       <div class="div-two">
         <img
           src="./images/profile-picture.png"
-          alt="profile picture"
+          alt="Drawn portrait"
           class="pfp"
         />
         <h2 class="heading-one">Hello.</h2>
@@ -68,13 +55,13 @@
           <div style="text-align: center">
             <img
               src="./images/design and development.gif"
-              alt="design and development"
+              alt=""
               class="div-three-img"
             />
           </div>
           <div></div>
           <div class="div-three-text">
-            <h3>Design & Development</h3>
+            <h3>Design &amp; Development</h3>
             <p class="text-para">
               I started learning design when I was 13 because I loved making
               vectors, graphics, and editing pictures. That creative spark led
@@ -85,7 +72,7 @@
           <div style="text-align: center">
             <img
               src="./images/valorant.png"
-              alt="valorant pic"
+              alt=""
               class="div-three-img curve"
             />
           </div>
@@ -122,7 +109,10 @@
         >
         <a href="https://github.com/Krrish41" class="footer-content">GitHub</a>
       </div>
-      <footer>&copy; Krrish 15 May 2025</footer>
+      <footer>
+        Capstone Project 1,
+        <a href="https://github.com/Krrish41/capstone-project1">code on GitHub</a>
+      </footer>
     </section>
   </body>
 </html>

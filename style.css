@@ -23,6 +23,7 @@ h1 {
 .div-one {
   background-color: #bdc1de90;
   position: relative;
+  overflow: hidden;
 }
 .svg-cloud {
   position: absolute;
@@ -117,7 +118,7 @@ h3 {
   align-items: center;
 }
 .anchor-one {
-  background-image: linear-gradient(#a7aede, #9b7ebd);
+  background-image: linear-gradient(#6f5aa8, #7f55b1);
   border-radius: 8px;
   font-family: "Montserrat", sans-serif;
   color: #ffffff;
@@ -128,11 +129,11 @@ h3 {
   margin-bottom: 100px;
 }
 .anchor-one:hover {
-  background-image: linear-gradient(#a7aede, #d3d5de);
+  background-image: linear-gradient(#d3d5de, #e4e5ee);
   color: #7f55b1;
 }
 .section-five {
-  background-color: #8d77ab;
+  background-color: #6d5790;
 }
 .div-five {
   padding: 60px 0px 30px 0px;
@@ -144,15 +145,52 @@ h3 {
 footer {
   padding: 0px 0px 50px 0px;
   color: white;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 2;
   font-family: "Merriweather", serif;
 }
+footer a {
+  color: inherit;
+}
 .footer-content {
-  color: #d4bee4;
+  color: #ffffff;
   text-decoration: none;
   font-family: "Merriweather", serif;
 }
 .footer-content:hover {
   color: #e8e7ab;
+}
+
+@media (max-width: 900px) {
+  .para1,
+  .text-para2 {
+    width: 85%;
+  }
+  .div-three {
+    width: 85%;
+  }
+}
+
+@media (max-width: 600px) {
+  .man-computer {
+    width: 90%;
+    height: auto;
+    margin-top: 60px;
+  }
+  .heading-one {
+    margin-bottom: 1em;
+  }
+  .div-two {
+    margin-top: 60px;
+  }
+  hr {
+    width: 60px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+  }
+  .div-three {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 1rem;
+  }
 }
