@@ -72,16 +72,14 @@
   height: 23em;
   border: 0.7em solid #e8dccb;
   border-bottom: 0;
+}
+.door::after {
+  inset: 0;
   background:
     radial-gradient(circle at 84% 56%, #ffd28a 0 0.45em, #0000 0.5em),
     repeating-linear-gradient(90deg, #6a4a9c 0 1.9em, #553a83 1.9em 2.15em);
-}
-.logs {
-  top: 17em;
-  left: -40em;
-  width: 15em;
-  height: 9em;
-  background: radial-gradient(circle, #e9c79c 0 0.55em, #c99a6a 0.6em 0.9em, #e0b98b 0.95em 1.2em, #7d5436 1.25em 1.45em, #0000 1.5em) 0 0 / 3em 3em;
+  transform-origin: 0 50%;
+  transition: transform 0.9s ease-in-out;
 }
 .shutters::before,
 .shutters::after {
@@ -97,7 +95,176 @@
   left: 17.5em;
 }
 
+/* Fifteen logs to shoot at. Each is a checkbox, and a CSS counter counts those that are checked. */
+.logs {
+  position: absolute;
+  bottom: calc(-26 * var(--u));
+  left: calc(-40 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(5, 3em);
+  font-size: max(1em, 13.4px); /* a log is 3em, and a finger needs 40px */
+  counter-reset: hits;
+  cursor: crosshair;
+}
+.log {
+  position: relative;
+  height: 3em;
+}
+.log i {
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e9c79c 0 0.55em, #c99a6a 0.6em 0.9em, #e0b98b 0.95em 1.2em, #7d5436 1.25em 1.45em, #0000 1.5em);
+  visibility: visible; /* also from afar, when one can't reach the logs yet */
+  pointer-events: none;
+  animation: var(--move, none);
+}
+.log:hover i {
+  background-color: #ffe2b8;
+}
+.log :focus-visible ~ i {
+  outline: 0.2em solid #fff;
+}
+.log:has(:checked) {
+  --move: shake 0.35s;
+  pointer-events: none;
+}
+.log :checked {
+  counter-increment: hits;
+}
+.log :checked ~ i::before {
+  top: calc(0.65em + var(--y, 0em));
+  left: calc(0.65em + var(--x, 0em));
+  width: 1.7em;
+  height: 1.7em;
+  background: radial-gradient(circle, #0c0610 0 0.36em, #4a2c1c 0.4em);
+  clip-path: polygon(50% 0, 59% 27%, 82% 10%, 74% 36%, 100% 46%, 74% 57%, 88% 86%, 59% 75%, 45% 100%, 39% 74%, 12% 88%, 27% 58%, 0 50%, 26% 38%, 14% 12%, 40% 27%);
+  rotate: var(--turn, 0deg);
+}
+.log:nth-of-type(3n) { --x: 0.35em; --turn: 40deg; }
+.log:nth-of-type(3n + 1) { --x: -0.3em; --turn: 15deg; }
+.log:nth-of-type(4n) { --y: -0.35em; --turn: 70deg; }
+.log:nth-of-type(4n + 1) { --y: 0.3em; }
+.log:nth-of-type(7n) { --x: 0em; --y: 0em; }
+.log:has(:checked)::after {
+  content: "";
+  position: absolute;
+  inset: -0.6em;
+  background: radial-gradient(closest-side, #fff 20%, #ffe08a 45%, #ff9a3d 90%);
+  clip-path: polygon(50% 0, 57% 34%, 85% 15%, 66% 43%, 100% 50%, 66% 57%, 85% 85%, 57% 66%, 50% 100%, 43% 66%, 15% 85%, 34% 57%, 0 50%, 34% 43%, 15% 15%, 43% 34%);
+  animation: flash 0.28s ease-out both;
+}
+@keyframes flash {
+  from { transform: scale(0.4); }
+  60% { opacity: 1; }
+  to { transform: scale(1.25) rotate(20deg); opacity: 0; }
+}
+@keyframes shake {
+  20% { translate: 0.3em 0.1em; rotate: 9deg; }
+  45% { translate: -0.22em 0; rotate: -7deg; }
+  70% { translate: 0.12em 0; rotate: 4deg; }
+}
+.tally {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 2.5rem;
+  text-align: center;
+  white-space: nowrap;
+  cursor: auto;
+}
+.count {
+  min-width: 5.25rem;
+  border-radius: 6px;
+  background: #fff4df;
+  color: #3a2230;
+  font-variant-numeric: tabular-nums;
+}
+.count::before {
+  content: counter(hits) " / 15";
+}
+.tally button {
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--action);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  visibility: hidden;
+}
+.tally button:hover {
+  background: #7f55b1;
+}
+.logs:has(:checked) button {
+  visibility: inherit;
+}
+/* in a tall window the corner of the cabin is out of sight, so the logs lie on the window */
+@media (max-aspect-ratio: 107/100) {
+  .logs {
+    bottom: calc(11 * var(--u));
+    left: -11.25em;
+  }
+  .tally {
+    bottom: 0.4rem;
+    left: calc(100% + 0.5rem);
+    flex-direction: column;
+  }
+}
+
+/* All fifteen: the door opens, and lamps go on around the window */
+.porch {
+  top: 3.7em;
+  left: 28.7em;
+  width: 8.6em;
+  height: 22.3em;
+  pointer-events: none;
+}
+.porch::before {
+  inset: 0;
+  background: linear-gradient(#ffe9b6, #ffc873);
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.9s ease-in-out;
+}
+.porch::after {
+  top: 100%;
+  left: -6em;
+  width: 20em;
+  height: 9em;
+  background: linear-gradient(#ffcf7da6, #ffcf7d00);
+  clip-path: polygon(43% 0, 73% 0, 100% 100%, 37% 100%); /* the open door keeps the left side dark */
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.bulbs {
+  inset: -1.05em;
+  border: 0.6em dotted #ff9f2e;
+  filter: drop-shadow(0 0 0.35em #ffb02e);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.cabin:not(:has(.log input:not(:checked))) {
+  .door::after { transform: perspective(45em) rotateY(-76deg); }
+  .porch::before { clip-path: inset(0 0 0 30%); }
+  .porch::after { opacity: 1; transition-delay: 0.5s; }
+  .bulbs { opacity: 1; transition-delay: 0.3s; }
+}
+
 /* Window and room */
+
+@property --light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bfe2ff;
+}
+@property --sip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 
 .window {
   inset: -11em auto auto -16.5em;
@@ -113,7 +280,13 @@
 .unlit {
   inset: 0;
 }
+/* --sip runs from 0 to 1 and with the next click back to 0. Half way the cup is at his mouth, so both ways are one sip. */
 .room {
+  --slide: clamp(0, min(var(--sip) / 0.16, (1 - var(--sip)) / 0.16), 1);
+  --way: clamp(0, min((var(--sip) - 0.16) / 0.22, (0.84 - var(--sip)) / 0.22), 1);
+  --up: calc(var(--way) * var(--way) * (3 - 2 * var(--way)));
+  --gulp: clamp(0, min((var(--sip) - 0.38) / 0.06, (0.62 - var(--sip)) / 0.06), 1);
+  transition: --sip 3.2s linear, --light 0.4s;
   overflow: clip;
   background:
     radial-gradient(circle at 56% 16%, #ffe9b6, #ffdda0b0 26%, #ffd99a00 78%),
@@ -130,7 +303,7 @@
   opacity: 0;
   transition: opacity 0.25s;
 }
-.room:has(input:not(:checked)) .unlit {
+.room:has(.lamp input:not(:checked)) .unlit {
   opacity: 0.8;
 }
 .shine {
@@ -141,7 +314,7 @@
   pointer-events: none;
   transition: visibility 0.25s;
 }
-.cabin:has(input:not(:checked)) .shine {
+.cabin:has(.lamp input:not(:checked)) .shine {
   visibility: hidden;
 }
 
@@ -246,13 +419,10 @@
   border-radius: 1.6em 1.6em 1.5em 1.9em;
   background: #ffc595;
 }
-.face::before {
-  top: 3em;
-  left: 1.2em;
-  width: 1.7em;
-  height: 1.7em;
-  background: #f0ad7c;
-  z-index: -1;
+.face,
+.mop {
+  transform-origin: 1.9em 3.9em;
+  rotate: calc(9deg * var(--gulp));
 }
 .face::after {
   top: 1.9em;
@@ -268,6 +438,7 @@
   left: 15em;
   width: 5.2em;
   height: 4.4em;
+  transform-origin: 2.6em 5.3em;
   background: #d65f3a;
   clip-path: polygon(5% 30%, 16% 32%, 14% 12%, 30% 18%, 38% 0, 52% 10%, 72% 4%, 76% 16%, 94% 22%, 92% 38%, 100% 56%, 92% 78%, 84% 92%, 76% 74%, 66% 76%, 62% 50%, 44% 48%, 24% 44%);
 }
@@ -282,7 +453,7 @@
   height: 5em;
   border-radius: 1em;
   background: #e8951f;
-  transform: rotate(24deg);
+  transform: rotate(calc(24deg + 48deg * var(--up)));
   transform-origin: 50% 1em;
 }
 .arm::after {
@@ -293,11 +464,13 @@
   border-radius: 1em;
   background: linear-gradient(90deg, #ffc595 1.3em, #e8951f 1.4em);
   transform-origin: 90% 50%;
+  translate: calc(-0.72em * var(--up)) calc(-1.83em * var(--up));
+  rotate: calc(78deg * var(--up));
   animation: tap 0.42s ease-in-out infinite alternate;
 }
 @keyframes tap {
-  from { transform: rotate(1deg); }
-  to { transform: rotate(-3deg); }
+  from { transform: rotate(calc(1deg * (1 - var(--slide)))); }
+  to { transform: rotate(calc(-3deg * (1 - var(--slide)))); }
 }
 .desk {
   top: 15.8em;
@@ -354,6 +527,13 @@
   height: 1.5em;
   border-radius: 0.1em 0.1em 0.4em 0.4em;
   background: #fff;
+  /* along the desk to his hand, then up with it */
+  transform:
+    translate(
+      calc(1em * (7.3 * var(--slide) + 4.4 * var(--up) - 3 * var(--up) * (1 - var(--up)))),
+      calc(-1em * (7.2 * var(--up) + 2.2 * var(--up) * (1 - var(--up))))
+    )
+    rotate(calc(12deg * var(--up) + 28deg * var(--gulp)));
 }
 .mug::before {
   top: 0.25em;
@@ -405,13 +585,173 @@
   left: 9em;
   width: 9em;
   height: 8.4em;
-  background: linear-gradient(95deg, #bfe2ff99, #bfe2ff00 88%);
+  background: var(--light);
+  mask-image: linear-gradient(95deg, #0009, #0000 88%);
   clip-path: polygon(8% 24%, 100% 0, 100% 100%, 8% 84%);
   opacity: 0;
   transition: opacity 0.25s;
 }
-.room:has(input:not(:checked)) .glow {
+.room:has(.lamp input:not(:checked)) .glow {
   opacity: 1;
+}
+
+/* Darkness and coloured light leave out the screens on the wall, they shine by themselves. */
+.unlit,
+.tint {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 1em 1.1em, 8.4em 1.1em, 8.4em 3.3em, 14.2em 3.3em, 14.2em 9.5em, 11.3em 9.5em, 11.3em 9.25em, 4.3em 8.65em, 4.3em 11.6em, 1.8em 11.6em, 1.8em 7em, 5.2em 7em, 5.2em 6.3em, 1em 6.3em, 1em 1.1em, 0 0);
+}
+.tint {
+  inset: 0;
+  background: var(--light);
+  mask-image: radial-gradient(circle at 27% 38%, #000 12%, #0000 66%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.room:has(.lamp input:not(:checked)) .tint {
+  opacity: 0.26;
+}
+
+/* What the screens show. Each label lies over them, and only the one that comes next can be clicked. */
+.channel {
+  top: 1.1em;
+  left: 1em;
+  width: 13.3em;
+  height: 13.8em;
+}
+.channel label {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+.channel:has(label:nth-child(1) :checked) label:nth-child(2),
+.channel:has(label:nth-child(2) :checked) label:nth-child(3),
+.channel:has(label:nth-child(3) :checked) label:nth-child(1) {
+  pointer-events: auto;
+}
+.room:has(.channel :hover) .screen {
+  border-top-color: #fff;
+}
+.room:has(.channel :focus-visible) .screen {
+  outline: 0.2em solid #fff;
+}
+.room:is(:has([value="game"]:checked), :has([value="dawn"]:checked)) {
+  .screen { overflow: clip; }
+  .tint { opacity: 0.4; }
+  .monitor { background: linear-gradient(100deg, #dbe6ff, #aebfee 92%, var(--light) 93%); }
+}
+.room:has([value="game"]:checked) {
+  --light: #ff8064;
+
+  .screen { border-top-color: #ff8064; background: linear-gradient(90deg, #2a0f24 1.5em, #4b1b34 0); }
+  .screen::before {
+    background: #ff8064;
+    box-shadow: 0.7em 0.55em #fff, 0.7em 1.1em #63d8c8, 1.4em 1.65em #63d8c8, 1.4em 2.2em #fff, 0.7em 2.75em #ff8064, 0 3.3em #63d8c8;
+  }
+  .screen:nth-child(2) {
+    background:
+      linear-gradient(#0000 64%, #b9794f 64%),
+      linear-gradient(90deg, #7a4560 24%, #0000 24% 79%, #8f5266 79%),
+      linear-gradient(#5cb6c6, #ffd9a8 64%);
+  }
+  /* somebody runs to and fro, and the crosshair is a little late */
+  .screen:nth-child(2)::before {
+    top: 2.3em;
+    left: 2.6em;
+    width: 1em;
+    height: 1.9em;
+    border-radius: 0.5em 0.5em 0.15em 0.15em;
+    background: linear-gradient(#2a1830 0.75em, #e23b4e 0);
+    box-shadow: none;
+    animation: strafe 1.5s ease-in-out infinite alternate;
+  }
+  .screen:nth-child(2)::after {
+    top: 2em;
+    left: 2.3em;
+    width: 1.6em;
+    height: 1.6em;
+    background:
+      linear-gradient(#fff 0 0) 50% 0 / 0.16em 0.55em no-repeat,
+      linear-gradient(#fff 0 0) 50% 100% / 0.16em 0.55em no-repeat,
+      linear-gradient(#fff 0 0) 0 50% / 0.55em 0.16em no-repeat,
+      linear-gradient(#fff 0 0) 100% 50% / 0.55em 0.16em no-repeat;
+    animation: strafe 1.5s 0.18s ease-in-out infinite alternate;
+  }
+  .tint, .glow { animation: flicker 1.9s steps(1) infinite; }
+}
+.room:has([value="dawn"]:checked) {
+  --light: #ffc48c;
+
+  .screen { border-top-color: #ffe2c6; background: linear-gradient(#b9bde6, #f3cfd8 48%, #ffd0a0 78%); }
+  .screen::before {
+    top: 32%;
+    left: 56%;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 50%;
+    background: #fff6d8;
+    box-shadow: 0 0 1em #fff3c4;
+    animation: sunrise 14s ease-out infinite alternate;
+  }
+  .screen::after {
+    inset: 46% -40% 0;
+    background: linear-gradient(#6f7dbd, #a9b7e2 80%);
+    clip-path: var(--near);
+  }
+}
+@keyframes strafe {
+  40% { translate: 2.4em 0; }
+  55% { translate: 1.6em 0; }
+  to { translate: 3.6em 0; }
+}
+@keyframes flicker {
+  0%, 60% { filter: none; }
+  22% { filter: brightness(1.25); }
+  30%, 78% { filter: brightness(0.8); }
+  84% { filter: brightness(1.15); }
+}
+@keyframes sunrise {
+  from { translate: 0 3em; }
+}
+
+.cup {
+  position: absolute;
+  top: 12.2em;
+  left: 0.5em;
+  width: max(3.8em, 40px);
+  height: max(4em, 40px);
+  cursor: pointer;
+}
+.room:has(.cup :checked) {
+  --sip: 1;
+}
+.room:has(.cup:hover) .mug {
+  filter: drop-shadow(0 0 0.3em #fff);
+}
+.room:has(.cup :focus-visible) .mug {
+  outline: 0.2em solid #fff;
+  outline-offset: 0.3em;
+}
+
+/* Until somebody has tried a thing, it moves a little every nine seconds, one thing after the other. */
+.logs:not(:has(:checked)) .log:nth-of-type(8) {
+  --move: nudge 9s infinite;
+}
+.room:not(:has(.cup :is(:checked, :user-valid))) .mug {
+  animation: nudge 9s -6s infinite;
+}
+.room:not(:has(.channel :is(label + label :checked, :user-valid))) .screen:nth-child(2) {
+  animation: wink 9s -3s infinite;
+}
+@keyframes nudge {
+  0%, 90%, 100% { rotate: 0deg; }
+  92%, 96% { rotate: -11deg; }
+  94%, 98% { rotate: 9deg; }
+}
+@keyframes wink {
+  0%, 90%, 100% { translate: 0 0; }
+  93%, 97% { translate: 0 -0.3em; }
+  95% { translate: 0 0; filter: brightness(1.25); }
 }
 
 .lamp {
@@ -457,20 +797,25 @@
 
 @supports (animation-timeline: scroll()) {
   .wall::after,
-  .roof, .chimney, .door, .logs, .shutters,
+  .roof, .chimney, .door, .shutters,
   .glass,
   .shine,
-  .lamp,
+  .lamp, .cup, .channel, .log, .tally,
   .smoke {
     animation: 1s linear both;
     animation-timeline: scroll(root);
   }
   .wall::after { animation-name: appear; animation-range: 66% 84%; }
-  .roof, .chimney, .door, .logs, .shutters { animation-name: darken; animation-range: 66% 84%; }
+  .roof, .chimney, .door, .shutters { animation-name: darken; animation-range: 66% 84%; }
+  .log i {
+    animation: darken 1s linear both, var(--move, none);
+    animation-timeline: scroll(root), auto;
+    animation-range: 66% 84%, normal;
+  }
   .glass { animation-name: vanish; animation-range: 64% 74%; }
   .shine { animation-name: appear; animation-range: 68% 78%; }
   /* out of reach for the keyboard until one can see it */
-  .lamp { animation-name: reach; animation-range: 84% 88%; }
+  .lamp, .cup, .channel, .log, .tally { animation-name: reach; animation-range: 84% 88%; }
   .smoke { animation: smoke 9s linear infinite; }
 }
 @keyframes darken { to { filter: brightness(0.5) saturate(0.85); } }
@@ -479,4 +824,11 @@
 @media (prefers-reduced-motion: reduce) {
   .smoke, .world .screen::before, .bubble, .face::after, .arm::after, .mug::after { animation: none; }
   .mug::after { opacity: 0.6; }
+  /* no way and no shaking: the cup is at his mouth until the next click */
+  .room { transition: --light 0.4s; }
+  .room:has(.cup :checked) { --sip: 0.5; }
+  .log { --move: none !important; }
+  .log:has(:checked)::after { display: none; }
+  .door::after, .porch::before { transition: none; }
+  .room .mug, .room .screen:nth-child(n), .room .screen:nth-child(n)::before, .room .screen:nth-child(n)::after, .room .tint, .room .glow { animation: none !important; }
 }
