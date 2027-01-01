@@ -186,6 +186,10 @@ section {
 }
 .links a {
   padding: 0.4rem 0;
+  text-decoration: none;
+}
+.links a:hover {
+  color: var(--action);
 }
 footer {
   margin-top: 0.4rem;
@@ -503,6 +507,9 @@ legend {
   }
   :is(.dusk, .night) h2 {
     color: inherit;
+  }
+  .links a:hover {
+    color: #ffd28f;
   }
   section:not(.dawn) .words,
   .rain-cloud,
