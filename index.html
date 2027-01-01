@@ -3,116 +3,189 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Krrish - Capstone Project 1</title>
-    <meta name="description" content="A personal page by Krrish, made as a first HTML and CSS project." />
-    <link rel="icon" href="./images/cloud.png" />
-    <link href="./style.css" rel="stylesheet" />
-    <!-- print first, so that a slow font server doesn't hold up the page -->
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,300..900&family=Montserrat:wght@400;700&family=Sacramento&display=swap">
+    <!-- Nothing here needs a script, so the page forbids them. -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <title>I'm Krrish, a programmer | Capstone Project 1</title>
+    <meta name="description" content="Scroll through one day in the mountains, from dawn to night, and look in at a lit window. A personal page by Krrish in HTML and CSS only." />
+    <meta name="theme-color" content="#dadcec" />
+    <link rel="canonical" href="https://krrish41.github.io/capstone-project1/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://krrish41.github.io/capstone-project1/" />
+    <meta property="og:title" content="I'm Krrish, a programmer" />
+    <meta property="og:description" content="One day in the mountains, from dawn to night, in HTML and CSS only." />
+    <meta property="og:image" content="https://krrish41.github.io/capstone-project1/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A cabin in the mountains at night with a lit window, and a man at his computer behind it" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/shapes.css" />
+    <link rel="stylesheet" href="css/world.css" />
+    <link rel="stylesheet" href="css/cabin.css" />
+    <link rel="stylesheet" href="css/page.css" />
   </head>
   <body>
-    <section>
-      <div class="div-one">
-        <div class="sub-div-one">
-          <img src="./images/cloud.png" alt="" class="svg-cloud" />
-        </div>
-        <div class="sub2-div-one">
-          <h1>I'm Krrish.</h1>
-          <h2 class="heading-one">
-            a <span class="under-line">pro</span>grammer.
-          </h2>
-        </div>
-        <img src="./images/cloud.png" alt="" class="svg-cloud2" />
-        <div>
-          <img
-            src="./images/man-computer.png"
-            alt="Drawing of a man at a computer"
-            class="man-computer"
-          />
-        </div>
-      </div>
-    </section>
-    <section>
-      <div class="div-two">
-        <img
-          src="./images/profile-picture.png"
-          alt="Drawn portrait"
-          class="pfp"
-        />
-        <h2 class="heading-one">Hello.</h2>
-        <div class="sub-div-two">
-          <p class="para1">
-            I am a Full Stack Web Developer. I build modern, scalable web
-            applications from front to back. I ❤️ coffee and love tinkering with
-            side projects.
-          </p>
-        </div>
-        <hr />
-        <h2 class="heading-one">My Skills</h2>
-      </div>
-      <div class="parent-div-three">
-        <div class="div-three">
-          <div style="text-align: center">
-            <img
-              src="./images/design and development.gif"
-              alt=""
-              class="div-three-img"
-            />
+    <main>
+      <section class="dawn">
+        <div class="view">
+          <div class="words">
+            <h1>I'm Krrish.</h1>
+            <p class="job">a <span class="pro">pro</span>grammer.</p>
+            <p class="hint">Scroll, and the day goes by.</p>
           </div>
-          <div></div>
-          <div class="div-three-text">
-            <h3>Design &amp; Development</h3>
-            <p class="text-para">
-              I started learning design when I was 13 because I loved making
-              vectors, graphics, and editing pictures. That creative spark led
-              me into the world of full stack development, where I now build
-              polished, high-performing web apps from front to back.
-            </p>
+        </div>
+      </section>
+
+      <section class="morning">
+        <div class="view">
+          <div class="words">
+            <div class="portrait" role="img" aria-label="Drawn portrait of a boy with red hair">
+              <i class="shirt"></i><i class="neck"></i><i class="ears"></i><i class="head"></i>
+              <i class="brows"></i><i class="eyes"></i><i class="smile"></i><i class="hair"></i>
+            </div>
+            <div>
+              <h2>Hello.</h2>
+              <p>
+                I'm in my last year of computer science at VIT Vellore, and I build web apps
+                from front to back. I love coffee and tinkering with side projects. You'll find
+                them in <a href="https://krrish41.github.io/">my portfolio</a>.
+              </p>
+            </div>
           </div>
-          <div style="text-align: center">
-            <img
-              src="./images/valorant.png"
-              alt=""
-              class="div-three-img curve"
-            />
-          </div>
-          <div></div>
-          <div>
-            <h3>Valorant God Mode</h3>
-            <p class="text-para">
-              But my best skill? That's in Valorant. I've peaked at Immortal 3 -
-              7780 in APAC. The Vandal and Sheriff are my weapons of choice, and
-              clutching rounds is just another day.
+          <label class="rain-cloud">
+            <input type="checkbox" autocomplete="off" />
+            <span class="name">Let it rain</span>
+            <i class="cloud"></i><i class="rain"></i>
+          </label>
+        </div>
+      </section>
+
+      <section class="noon">
+        <div class="view">
+          <div class="words">
+            <h2>Design &amp; development</h2>
+            <p>
+              I started learning design when I was 13, because I loved making vectors and
+              graphics and editing pictures. That led me to web development. Here both come
+              together: every hill, cloud and tree on this page is drawn with CSS.
             </p>
           </div>
         </div>
+      </section>
+
+      <section class="evening">
+        <div class="view">
+          <div class="words">
+            <h2>Valorant god mode</h2>
+            <p>
+              But my best skill? That's in Valorant. I peaked at Immortal 3, number 7,732 in
+              APAC. The Vandal and the Sheriff are my weapons of choice, and clutching rounds is
+              just another day.
+            </p>
+          </div>
+          <form class="fence" autocomplete="off">
+            <fieldset>
+              <legend>Five cans on the fence. Your turn.</legend>
+              <label class="can"><input type="checkbox" /><span class="name">Can 1</span><i></i></label>
+              <label class="can"><input type="checkbox" /><span class="name">Can 2</span><i></i></label>
+              <label class="can"><input type="checkbox" /><span class="name">Can 3</span><i></i></label>
+              <label class="can"><input type="checkbox" /><span class="name">Can 4</span><i></i></label>
+              <label class="can"><input type="checkbox" /><span class="name">Can 5</span><i></i></label>
+            </fieldset>
+            <p class="ace"><strong>Ace!</strong> <button type="reset">Set them up again</button></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="dusk">
+        <div class="view">
+          <div class="words">
+            <h2>Love Valorant as much as I do?</h2>
+            <p>
+              Let's talk strats, agents and clutch moments! We can build cool stuff and top frag
+              together.
+            </p>
+            <a class="contact" href="mailto:krrish4173@gmail.com">Contact me</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="night">
+        <div class="view">
+          <div class="words">
+            <h2>Still up.</h2>
+            <p>
+              That was a whole day, and everything in it is drawn with HTML and CSS, without any
+              JavaScript. <a href="https://github.com/Krrish41/capstone-project1">Look into the code</a>,
+              or switch off the lamp.
+            </p>
+            <p class="links">
+              <a href="https://krrish41.github.io/">Portfolio</a>
+              <a href="https://github.com/Krrish41">GitHub</a>
+              <a href="https://www.linkedin.com/in/krrish41">LinkedIn</a>
+            </p>
+            <footer>Capstone Project 1, from May 2025. Redrawn in January 2027.</footer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="world">
+      <div class="sky">
+        <i class="early"></i><i class="day"></i><i class="gold"></i><i class="red"></i><i class="late"></i><i class="dark"></i>
+        <i class="stars"></i><i class="bright stars"></i>
+        <i class="moon"></i>
+        <div class="sun"><i></i></div>
       </div>
-      <hr />
-    </section>
-    <section>
-      <div class="div-four">
-        <h2 class="heading-two">Get In Touch</h2>
-        <h3>Love Valorant as much as I do?</h3>
-        <p class="text-para2">
-          Let's talk strats, agents, and clutch moments! We can build cool stuff
-          and top frag together.
-        </p>
-        <a href="mailto:krrish4173@gmail.com" class="anchor-one">CONTACT ME</a>
+
+      <div class="stage">
+        <div class="plane far"><i class="ridge"></i><i class="shade"></i><i class="snow"></i></div>
+        <div class="plane high-clouds">
+          <i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
+          <div class="birds"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="plane near"><i class="ridge"></i><i class="shade"></i><i class="mist"></i></div>
+        <div class="plane low-clouds"><i class="cloud"></i><i class="cloud"></i></div>
+        <div class="plane hills"><i class="ridge"></i><i class="mist"></i></div>
+        <div class="plane woods"><i class="ridge"></i><i class="mist"></i></div>
+        <div class="plane pines"><i class="ridge"></i></div>
+        <div class="ground"><i></i></div>
+
+        <div class="plane home">
+          <div class="cabin">
+            <i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>
+            <i class="chimney"></i>
+            <i class="wall"></i>
+            <i class="roof"></i>
+            <i class="door"></i>
+            <i class="logs"></i>
+            <i class="shutters"></i>
+            <i class="shine"></i>
+            <div class="window">
+              <div class="room">
+                <i class="screen"></i><i class="screen"></i><i class="screen"></i>
+                <b class="bubble">&lt;HTML&gt;</b><b class="bubble">&lt;/&gt;</b><b class="bubble">&lt;CSS&gt;</b>
+                <i class="plant"></i>
+                <div class="man">
+                  <i class="chair"></i><i class="body"></i><i class="collar"></i>
+                  <i class="face"></i><i class="mop"></i>
+                </div>
+                <i class="monitor"></i><i class="desk"></i><i class="mug"></i>
+                <i class="arm"></i>
+                <i class="unlit"></i><i class="glow"></i>
+                <label class="lamp">
+                  <input type="checkbox" checked autocomplete="off" />
+                  <span class="name">Lamp</span>
+                  <i></i>
+                </label>
+              </div>
+              <i class="glass"></i>
+            </div>
+          </div>
+        </div>
+        <div class="front"><i></i><i></i></div>
       </div>
-    </section>
-    <section class="section-five">
-      <div class="div-five">
-        <a
-          href="https://www.linkedin.com/in/krrish41"
-          class="footer-content"
-          >LinkedIn</a
-        >
-        <a href="https://github.com/Krrish41" class="footer-content">GitHub</a>
-      </div>
-      <footer>
-        Capstone Project 1,
-        <a href="https://github.com/Krrish41/capstone-project1">code on GitHub</a>
-      </footer>
-    </section>
+    </div>
   </body>
 </html>

@@ -1,0 +1,482 @@
+/* The cabin is drawn in the size it has at the end of the walk, and starts at a ninth of it.
+   Inside, 1em is one --u, and 0 0 is the middle of the window. */
+
+.home {
+  --depth: 1;
+}
+.cabin {
+  font-size: var(--u);
+  transform: scale(0.1111);
+}
+.wall {
+  inset: -34em auto auto -42em;
+  width: 84em;
+  height: 60em;
+}
+.wall::before,
+.wall::after {
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0000 96%, #0003) 0 0 / 100% 100%,
+    repeating-linear-gradient(#c08a5f, #a8744c 2.7em, #6f4a33 2.8em 3em);
+  clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
+}
+.wall::after {
+  background: repeating-linear-gradient(#39304a, #2b2642 2.7em, #171631 2.8em 3em);
+}
+.roof::before,
+.roof::after {
+  top: -38.5em;
+  width: 58em;
+  height: 4em;
+  border-radius: 0 0.8em 0.8em 0;
+  background: linear-gradient(#f7f5ff 0 22%, #574a86 24%, #43386f);
+  transform-origin: 0 0;
+  rotate: 29.8deg;
+}
+.roof::after {
+  scale: -1 1;
+  rotate: -29.8deg;
+}
+.chimney {
+  top: -36em;
+  left: 17em;
+  width: 8em;
+  height: 20em;
+  background:
+    linear-gradient(#f7f5ff 0 0) 0 0 / 100% 1.2em no-repeat,
+    repeating-linear-gradient(#0000 0 1.7em, #5a5378 1.7em 2em),
+    #857da3;
+}
+.smoke {
+  top: -40em;
+  left: 18em;
+  width: 7em;
+  height: 7em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #f4f2fbd9 30%, #f4f2fb00);
+  opacity: 0;
+  animation: smoke 9s linear infinite;
+}
+.smoke:nth-of-type(2) { animation-delay: -3s; }
+.smoke:nth-of-type(3) { animation-delay: -6s; }
+@keyframes smoke {
+  0% { transform: scale(0.4); opacity: 0; }
+  15% { opacity: 0.75; }
+  100% { transform: translate(16em, -30em) scale(2.3); opacity: 0; }
+}
+.door {
+  top: 3em;
+  left: 28em;
+  width: 10em;
+  height: 23em;
+  border: 0.7em solid #e8dccb;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 84% 56%, #ffd28a 0 0.45em, #0000 0.5em),
+    repeating-linear-gradient(90deg, #6a4a9c 0 1.9em, #553a83 1.9em 2.15em);
+}
+.logs {
+  top: 17em;
+  left: -40em;
+  width: 15em;
+  height: 9em;
+  background: radial-gradient(circle, #e9c79c 0 0.55em, #c99a6a 0.6em 0.9em, #e0b98b 0.95em 1.2em, #7d5436 1.25em 1.45em, #0000 1.5em) 0 0 / 3em 3em;
+}
+.shutters::before,
+.shutters::after {
+  top: -11em;
+  left: -25em;
+  width: 7.5em;
+  height: 22em;
+  border: 0.6em solid #6a4a9c;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(#8a63bd 0 1em, #5f4190 1em 1.3em);
+}
+.shutters::after {
+  left: 17.5em;
+}
+
+/* Window and room */
+
+.window {
+  inset: -11em auto auto -16.5em;
+  width: 33em;
+  height: 23em;
+  box-sizing: border-box;
+  border: 1.5em solid #efe5d6;
+  border-bottom-color: #d9cbb8;
+  box-shadow: 0 0.5em 1em #0005;
+}
+.room,
+.glass,
+.unlit {
+  inset: 0;
+}
+.room {
+  overflow: clip;
+  background:
+    radial-gradient(circle at 56% 16%, #ffe9b6, #ffdda0b0 26%, #ffd99a00 78%),
+    linear-gradient(#8f9dd8 78%, #6c78b5 78%);
+}
+.glass {
+  background:
+    linear-gradient(115deg, #fff0 18%, #ffffffb3 19% 27%, #fff0 28% 32%, #ffffff8c 33% 37%, #fff0 38%),
+    linear-gradient(#8fb6d8, #c9dfee);
+  pointer-events: none;
+}
+.unlit {
+  background: #0c1336;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.room:has(input:not(:checked)) .unlit {
+  opacity: 0.8;
+}
+.shine {
+  inset: -34em auto auto -40em;
+  width: 80em;
+  height: 68em;
+  background: radial-gradient(closest-side, #ffcf7d8c 30%, #ffcf7d00);
+  pointer-events: none;
+  transition: visibility 0.25s;
+}
+.cabin:has(input:not(:checked)) .shine {
+  visibility: hidden;
+}
+
+/* Three editor windows, as on the old drawing */
+.screen {
+  top: 1.1em;
+  left: 1em;
+  width: 7.4em;
+  height: 5.2em;
+  border-top: 0.45em solid #a9bdf0;
+  box-sizing: border-box;
+  background: linear-gradient(90deg, #0d1a4f 1.5em, #233a7d 0);
+}
+.screen:nth-child(2) {
+  top: 3.3em;
+  left: 5.2em;
+  width: 9em;
+  height: 6.2em;
+}
+.screen:nth-child(3) {
+  top: 7em;
+  left: 1.8em;
+  width: 6.4em;
+  height: 4.6em;
+}
+.world .screen::before {
+  top: 0.55em;
+  left: 2.1em;
+  width: 3.6em;
+  height: 0.22em;
+  background: #fff;
+  box-shadow: 0.7em 0.55em #ff9f4a, 0.7em 1.1em #7fd6ff, 1.4em 1.65em #f58ad0, 1.4em 2.2em #fff, 0.7em 2.75em #ffd75e, 0 3.3em #fff;
+  transform-origin: 0 0;
+  animation: type 7s steps(14) infinite;
+}
+.screen:nth-child(2)::before { width: 5.4em; animation-delay: -2s; }
+.screen:nth-child(3)::before { width: 2.9em; animation-delay: -5s; }
+@keyframes type {
+  0% { clip-path: inset(-1em 100% -4em 0); }
+  70%, 100% { clip-path: inset(-1em -2em -4em 0); }
+}
+.bubble {
+  position: absolute;
+  top: 1.6em;
+  left: 21.5em;
+  padding: 0.35em 0.7em;
+  border-radius: 0.5em;
+  background: #e6eeff;
+  color: #3d5299;
+  font: 600 1em/1.3 Montserrat, sans-serif;
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5em;
+  left: 0.9em;
+  border: solid #0000;
+  border-width: 0 0.7em 0.6em 0;
+  border-top: 0.6em solid #e6eeff;
+}
+.bubble:nth-of-type(2) { top: 5.2em; left: 25em; animation-delay: -1.3s; }
+.bubble:nth-of-type(3) { top: 8.4em; left: 24.4em; animation-delay: -2.6s; }
+@keyframes bob {
+  to { transform: translateY(-0.35em); }
+}
+
+.man {
+  top: 0;
+  left: 0;
+}
+.chair {
+  top: 9.4em;
+  left: 20.4em;
+  width: 3.4em;
+  height: 9em;
+  border-radius: 0.8em 1em 0 0;
+  background: #5b7fd6;
+  transform: rotate(4deg);
+}
+.body {
+  top: 9.1em;
+  left: 15.6em;
+  width: 6.4em;
+  height: 9em;
+  border-radius: 2.6em 2.4em 0.6em 0.6em / 3em 3.4em 0.6em 0.6em;
+  background: linear-gradient(95deg, #ffc35c 25%, #f2a02f);
+}
+.collar {
+  top: 8.7em;
+  left: 16.6em;
+  width: 2.6em;
+  height: 1.1em;
+  border-radius: 0.3em 0.3em 1em 1em;
+  background: #fff3df;
+}
+.face {
+  top: 4.9em;
+  left: 15.7em;
+  width: 3.5em;
+  height: 4.1em;
+  border-radius: 1.6em 1.6em 1.5em 1.9em;
+  background: #ffc595;
+}
+.face::before {
+  top: 3em;
+  left: 1.2em;
+  width: 1.7em;
+  height: 1.7em;
+  background: #f0ad7c;
+  z-index: -1;
+}
+.face::after {
+  top: 1.9em;
+  left: 0.55em;
+  width: 0.36em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #3a2230;
+  animation: blink 5s infinite;
+}
+.mop {
+  top: 3.5em;
+  left: 15em;
+  width: 5.2em;
+  height: 4.4em;
+  background: #d65f3a;
+  clip-path: polygon(5% 30%, 16% 32%, 14% 12%, 30% 18%, 38% 0, 52% 10%, 72% 4%, 76% 16%, 94% 22%, 92% 38%, 100% 56%, 92% 78%, 84% 92%, 76% 74%, 66% 76%, 62% 50%, 44% 48%, 24% 44%);
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+.arm::before {
+  top: 11.2em;
+  left: 17em;
+  width: 2em;
+  height: 5em;
+  border-radius: 1em;
+  background: #e8951f;
+  transform: rotate(24deg);
+  transform-origin: 50% 1em;
+}
+.arm::after {
+  top: 14.1em;
+  left: 11em;
+  width: 5.4em;
+  height: 1.7em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #ffc595 1.3em, #e8951f 1.4em);
+  transform-origin: 90% 50%;
+  animation: tap 0.42s ease-in-out infinite alternate;
+}
+@keyframes tap {
+  from { transform: rotate(1deg); }
+  to { transform: rotate(-3deg); }
+}
+.desk {
+  top: 15.8em;
+  left: 2em;
+  width: 21.5em;
+  height: 0.9em;
+  border-radius: 0.45em;
+  background: #e9eefc;
+}
+.desk::before {
+  top: 0.9em;
+  left: 1.5em;
+  width: 18em;
+  height: 6em;
+  border: solid #c3cff2;
+  border-width: 0 0.7em;
+}
+.desk::after {
+  top: -0.4em;
+  left: 8em;
+  width: 3.6em;
+  height: 0.4em;
+  border-radius: 0.2em 0.2em 0 0;
+  background: #b6c5f0;
+}
+.monitor {
+  top: 9em;
+  left: 4.3em;
+  width: 7em;
+  height: 5.2em;
+  border-radius: 0.5em;
+  background: linear-gradient(100deg, #dbe6ff, #aebfee 92%, #f4fbff 93%);
+  transform: skewY(5deg);
+}
+.monitor::before {
+  top: 5em;
+  left: 2.6em;
+  width: 1.3em;
+  height: 2em;
+  background: #8ea3df;
+}
+.monitor::after {
+  top: 1.4em;
+  left: 2em;
+  width: 2.6em;
+  height: 2em;
+  border-radius: 0.3em;
+  background: #8ea3df;
+}
+.mug {
+  top: 14.3em;
+  left: 2.5em;
+  width: 1.2em;
+  height: 1.5em;
+  border-radius: 0.1em 0.1em 0.4em 0.4em;
+  background: #fff;
+}
+.mug::before {
+  top: 0.25em;
+  left: 1em;
+  width: 0.5em;
+  height: 0.55em;
+  border: 0.2em solid #fff;
+  border-radius: 50%;
+}
+.mug::after {
+  top: -2.2em;
+  left: 0.3em;
+  width: 0.5em;
+  height: 1.8em;
+  border-radius: 50%;
+  border-left: 0.16em solid #ffffffb0;
+  animation: steam 3s ease-in-out infinite;
+}
+@keyframes steam {
+  from { transform: translateY(0.9em); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-0.6em) scaleX(-1); opacity: 0; }
+}
+.plant {
+  top: 17em;
+  left: 25.6em;
+  width: 2.8em;
+  height: 3.4em;
+  border-radius: 0.2em 0.2em 0.6em 0.6em;
+  background: #c8d6f8;
+}
+.plant::before,
+.plant::after {
+  bottom: 3.3em;
+  left: -0.9em;
+  width: 2.2em;
+  height: 4.6em;
+  border-radius: 100% 0;
+  background: #4fae8c;
+}
+.plant::after {
+  left: 1.3em;
+  border-radius: 0 100%;
+  background: #7ccfa9;
+  height: 3.8em;
+}
+.glow {
+  top: 7.4em;
+  left: 9em;
+  width: 9em;
+  height: 8.4em;
+  background: linear-gradient(95deg, #bfe2ff99, #bfe2ff00 88%);
+  clip-path: polygon(8% 24%, 100% 0, 100% 100%, 8% 84%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.room:has(input:not(:checked)) .glow {
+  opacity: 1;
+}
+
+.lamp {
+  position: absolute;
+  top: 0;
+  left: 14.6em;
+  width: 4.6em;
+  height: 4.2em;
+  cursor: pointer;
+}
+.lamp i {
+  top: 1.5em;
+  width: 4.6em;
+  height: 1.9em;
+  border-radius: 2.3em 2.3em 0.2em 0.2em;
+  background: #6a4a9c;
+  box-shadow: 0 0.35em 0 -0.05em #fff2c9;
+}
+.lamp i::before {
+  top: -1.6em;
+  left: 2.2em;
+  width: 0.2em;
+  height: 1.7em;
+  background: #453563;
+}
+.lamp i::after {
+  top: 1.9em;
+  left: 3.7em;
+  width: 0.14em;
+  height: 1.5em;
+  background: linear-gradient(#efe5d6 70%, #ffd28a 0);
+}
+.lamp input:not(:checked) ~ i {
+  box-shadow: 0 0.35em 0 -0.05em #55508a;
+}
+.lamp:hover i {
+  background: #7f55b1;
+}
+.lamp :focus-visible ~ i {
+  outline: 0.25em solid #fff;
+  outline-offset: 0.3em;
+}
+
+@supports (animation-timeline: scroll()) {
+  .wall::after,
+  .roof, .chimney, .door, .logs, .shutters,
+  .glass,
+  .shine,
+  .lamp,
+  .smoke {
+    animation: 1s linear both;
+    animation-timeline: scroll(root);
+  }
+  .wall::after { animation-name: appear; animation-range: 66% 84%; }
+  .roof, .chimney, .door, .logs, .shutters { animation-name: darken; animation-range: 66% 84%; }
+  .glass { animation-name: vanish; animation-range: 64% 74%; }
+  .shine { animation-name: appear; animation-range: 68% 78%; }
+  /* out of reach for the keyboard until one can see it */
+  .lamp { animation-name: reach; animation-range: 84% 88%; }
+  .smoke { animation: smoke 9s linear infinite; }
+}
+@keyframes darken { to { filter: brightness(0.5) saturate(0.85); } }
+@keyframes reach { from { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke, .world .screen::before, .bubble, .face::after, .arm::after, .mug::after { animation: none; }
+  .mug::after { opacity: 0.6; }
+}

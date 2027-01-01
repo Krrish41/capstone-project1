@@ -1,0 +1,429 @@
+/* The landscape and the day.
+
+   One length rules the drawing: --u. The point 0 0 of .stage is the middle of the cabin's window,
+   and every layer grows from there. --depth says how far away a layer is (the cabin is at 1). If the
+   camera has walked the part w of the way to the cabin, a layer looks depth / (depth - w) times as big.
+   That is all the perspective there is, see @keyframes walk. */
+
+:root {
+  --u: max(1vw, 1.3svh);
+  --start: calc(100svh - 10 * var(--u));
+  --end: 38svh;
+}
+
+.world {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: clip;
+  background: #dadcec;
+}
+.world i,
+.world div {
+  position: absolute;
+}
+.world i::before,
+.world i::after {
+  content: "";
+  position: absolute;
+}
+
+/* Sky. Each time of day lies over the one before. */
+
+.sky,
+.sky > :is(.early, .day, .gold, .red, .late, .dark) {
+  inset: 0;
+}
+.early {
+  background: linear-gradient(#cdcfe9, #dadcec 38%, #f3dfe6 62%, #ffe2c6 84%);
+}
+.day {
+  background: linear-gradient(#a6d2f0, #d3eaf7 52%, #f4fafb 82%);
+}
+.gold {
+  background: linear-gradient(#cbc0e6, #f5d3c8 34%, #ffd09c 60%, #ffb180 82%);
+}
+.red {
+  background: linear-gradient(#8271b8, #c889b4 36%, #f59a92 60%, #ffb277 82%);
+}
+.late {
+  background: linear-gradient(#262a5e, #4c4083 46%, #a8598c 66%, #f08f6c 84%);
+}
+.dark {
+  background: linear-gradient(#0a1029, #16204a 55%, #31406f 86%);
+}
+.stars {
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  box-shadow: var(--stars);
+}
+.stars.bright {
+  box-shadow: var(--bright-stars);
+}
+.sun {
+  --noon: -54svh;
+  top: 66svh;
+  left: 18vw;
+}
+/* on a phone the text fills the sky, so the sun stays below it */
+@media (max-width: 700px) {
+  .sun { --noon: -11svh; }
+}
+.sun i {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  margin: calc(-3 * var(--u));
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 0 calc(3 * var(--u)) #fff3c4;
+}
+.sun i::before {
+  inset: calc(-9 * var(--u));
+  background: radial-gradient(closest-side, #fff1c199, #fff1c100);
+}
+.moon {
+  top: 15svh;
+  left: 16vw;
+  width: calc(4.4 * var(--u));
+  height: calc(4.4 * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 38%, #d5daf0 0 13%, transparent 15%),
+    radial-gradient(circle at 62% 62%, #dde1f4 0 18%, transparent 20%),
+    radial-gradient(circle at 66% 26%, #d5daf0 0 8%, transparent 10%),
+    #f4f5ff;
+  box-shadow: 0 0 calc(4 * var(--u)) #cfd8ff66;
+}
+
+/* Layers, from the back to the front */
+
+.stage {
+  top: var(--start);
+  left: 50%;
+}
+.ridge,
+.shade,
+.snow,
+.mist {
+  left: calc(-65 * var(--u));
+  width: calc(130 * var(--u));
+}
+.ridge::before,
+.ridge::after,
+.shade {
+  clip-path: var(--shape);
+}
+.ridge::before,
+.ridge::after {
+  inset: 0;
+  background: var(--light);
+}
+.ridge::after {
+  background: var(--night);
+}
+.far {
+  --depth: 12;
+  --shape: var(--far);
+  --light: linear-gradient(#98a5d6, #c6cfee 75%);
+  --night: linear-gradient(#2b3767, #3b4a80 75%);
+}
+.far > i {
+  top: calc(-17.5 * var(--u));
+  height: calc(18 * var(--u));
+}
+.far .shade {
+  background: linear-gradient(#5f6fb04d, #5f6fb000 80%);
+  clip-path: var(--far-shade);
+}
+.far .snow {
+  background: #fbfaff;
+  clip-path: var(--far-snow);
+}
+.near {
+  --depth: 5;
+  --shape: var(--near);
+  --light: linear-gradient(#7786c3, #a9b7e2 80%);
+  --night: linear-gradient(#1d274f, #293668 80%);
+}
+.near > i {
+  top: calc(-11 * var(--u));
+  height: calc(13 * var(--u));
+}
+.near .shade {
+  background: linear-gradient(#46549d59, #46549d00 85%);
+  clip-path: var(--near-shade);
+}
+.hills {
+  --depth: 2.8;
+  --shape: var(--hills);
+  --light: linear-gradient(#7ea3b6 30%, #a9cbcb 80%);
+  --night: linear-gradient(#172347 30%, #1d2c55 80%);
+}
+.hills > i {
+  top: calc(-10 * var(--u));
+  height: calc(15 * var(--u));
+}
+.woods {
+  --depth: 2;
+  --shape: var(--woods);
+  --light: linear-gradient(#477f89, #5d9695 70%);
+  --night: linear-gradient(#111b39, #16234a 70%);
+}
+.woods > i {
+  top: calc(-8 * var(--u));
+  height: calc(12 * var(--u));
+}
+.pines {
+  --depth: 1.4;
+  --shape: var(--pines);
+  --light: linear-gradient(#2c5d66, #4b8581 45%);
+  --night: linear-gradient(#0a1229, #101a38 45%);
+}
+.pines > i {
+  top: calc(-9 * var(--u));
+  height: calc(26 * var(--u));
+}
+.mist {
+  background: linear-gradient(#fbeef000 25%, #fbeef0e6 78%);
+}
+.plane {
+  scale: 1;
+}
+.ground {
+  top: calc(2.9 * var(--u));
+}
+.ground i {
+  top: 0;
+  left: calc(-200 * var(--u));
+  width: calc(400 * var(--u));
+  height: calc(150 * var(--u));
+}
+.ground i::before,
+.ground i::after {
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(#a3cba0, #5d9c80 5%, #2f6a62 12%);
+}
+.ground i::after {
+  background: linear-gradient(#1b2d4a, #111d38 5%, #0a1228 12%);
+}
+.front i {
+  top: calc(-10 * var(--u));
+  width: calc(13 * var(--u));
+  height: calc(28 * var(--u));
+  clip-path: polygon(50% 0, 62% 15%, 56% 15%, 72% 32%, 62% 32%, 82% 52%, 69% 52%, 93% 74%, 76% 74%, 100% 92%, 56% 92%, 56% 100%, 44% 100%, 44% 92%, 0 92%, 24% 74%, 7% 74%, 31% 52%, 18% 52%, 38% 32%, 28% 32%, 44% 15%, 38% 15%);
+  background: linear-gradient(#1f4b55, #143640);
+}
+.front i:first-child {
+  left: calc(-50vw - 5 * var(--u));
+}
+.front i:last-child {
+  top: calc(-6 * var(--u));
+  left: calc(50vw - 7 * var(--u));
+}
+
+/* Clouds and birds */
+
+.cloud {
+  --c: #fff;
+  width: calc(9 * var(--u));
+  height: calc(3 * var(--u));
+  background:
+    radial-gradient(circle at 46% 44%, var(--c) 14.5%, transparent 15%),
+    radial-gradient(circle at 27% 66%, var(--c) 10.5%, transparent 11%),
+    radial-gradient(circle at 66% 62%, var(--c) 11.5%, transparent 12%),
+    linear-gradient(var(--c) 0 0) 50% 100% / 80% 36% no-repeat,
+    radial-gradient(circle at 10% 82%, var(--c) 5.4%, transparent 5.8%),
+    radial-gradient(circle at 90% 82%, var(--c) 5.4%, transparent 5.8%);
+}
+.high-clouds {
+  --depth: 9;
+}
+.high-clouds .cloud {
+  --c: #f3e3e8;
+  top: calc(-24 * var(--u));
+  animation: drift 190s linear infinite;
+}
+.high-clouds .cloud:nth-child(2) {
+  top: calc(-18 * var(--u));
+  animation-delay: -63s;
+}
+.high-clouds .cloud:nth-child(3) {
+  top: calc(-27 * var(--u));
+  animation-delay: -128s;
+}
+.low-clouds {
+  --depth: 3.6;
+}
+.low-clouds .cloud {
+  --c: #fff8f8;
+  top: calc(-15 * var(--u));
+  animation: drift 130s -38s linear infinite;
+}
+.low-clouds .cloud:nth-child(2) {
+  top: calc(-11 * var(--u));
+  animation-delay: -97s;
+}
+@keyframes drift {
+  from { transform: translateX(calc(-65 * var(--u))) scale(var(--size, 0.8)); }
+  to { transform: translateX(calc(60 * var(--u))) scale(var(--size, 0.8)); }
+}
+.birds {
+  top: calc(-21 * var(--u));
+  animation: fly 46s -12s linear infinite;
+}
+.birds i {
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+}
+.birds i:nth-child(1) { --x: 0; --y: 0; }
+.birds i:nth-child(2) { --x: -2; --y: -0.9; }
+.birds i:nth-child(3) { --x: -2.2; --y: 1.1; }
+.birds i:nth-child(4) { --x: -4.3; --y: -1.7; }
+.birds i:nth-child(5) { --x: -4.1; --y: 2; }
+.birds i::before,
+.birds i::after {
+  width: calc(0.75 * var(--u));
+  height: calc(0.34 * var(--u));
+  border-top: max(1.5px, 0.11 * var(--u)) solid #39456f;
+  border-radius: 100% 30% 0 0;
+  transform-origin: 100% 100%;
+  animation: flap 0.9s calc(var(--y) * 0.3s) ease-in-out infinite alternate;
+}
+.birds i::before {
+  right: 0;
+}
+.birds i::after {
+  left: 0;
+  border-radius: 30% 100% 0 0;
+  transform-origin: 0 100%;
+}
+@keyframes fly {
+  from { transform: translate(calc(-60 * var(--u)), calc(5 * var(--u))); }
+  to { transform: translate(calc(66 * var(--u)), calc(-4 * var(--u))); }
+}
+@keyframes flap {
+  from { transform: rotate(0deg) scaleY(1.3); }
+  to { transform: scaleY(-0.5); }
+}
+
+/* The day follows the scroll bar. A browser without scroll timelines keeps the morning. */
+
+@supports (animation-timeline: scroll()) {
+  .day, .gold, .red, .late, .dark, .stars, .moon, .sun, .sun i,
+  .stage, .plane, .ground, .front, .mist, .snow, .shade,
+  .early, .ridge::before, .ridge::after, .ground i::before, .ground i::after, .high-clouds, .low-clouds, .birds i {
+    animation: 1s linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .stage { animation-name: look-up; }
+  .plane { animation-name: walk; }
+  .ground { animation-name: pass-ground; }
+  .front { animation-name: pass-trees; }
+  .sun { animation-name: cross-sky; }
+  .sun i { animation-name: rise-and-set; }
+  .moon { animation-name: moonrise; }
+
+  .dark, .stars, .ridge::after, .ground i::after { animation-name: appear; }
+  /* what the next layer covers completely is hidden, that saves the browser work */
+  .day, .gold, .red, .late { animation-name: appear, leave; }
+  .early, .ridge::before, .ground i::before { animation-name: leave; }
+  .early { animation-range: 20% 21%; }
+  .ridge::before, .ground i::before { animation-range: 84% 85%; }
+  .mist, .birds i, .snow { animation-name: vanish; }
+  .day { animation-range: 6% 20%, 57% 58%; }
+  .gold { animation-range: 42% 57%, 68% 69%; }
+  .red { animation-range: 58% 68%, 75% 76%; }
+  .late { animation-range: 68% 75%, 90% 91%; }
+  .dark { animation-range: 79% 90%; }
+  .stars { animation-range: 73% 88%; }
+  .ridge::after, .ground i::after { animation-range: 63% 84%; }
+  .mist { --least: 0; animation-range: 5% 40%; }
+  .birds i { animation-range: 58% 64%; }
+  .snow { --least: 0.35; animation-range: 66% 82%; }
+  .high-clouds, .low-clouds { animation-name: walk, vanish; animation-range: normal, 64% 78%; --least: 0.1; }
+}
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes leave { to { visibility: hidden; } }
+@keyframes vanish { to { opacity: var(--least, 0); } }
+
+/* The camera speeds up, so that the cabin grows evenly. */
+@keyframes walk {
+  0% { scale: 1; }
+  15% { scale: calc(var(--depth) / (var(--depth) - 0.13)); }
+  35% { scale: calc(var(--depth) / (var(--depth) - 0.3333)); }
+  55% { scale: calc(var(--depth) / (var(--depth) - 0.5)); }
+  72% { scale: calc(var(--depth) / (var(--depth) - 0.6667)); }
+  80% { scale: calc(var(--depth) / (var(--depth) - 0.7143)); }
+  88% { scale: calc(var(--depth) / (var(--depth) - 0.8182)); }
+  95%, 100% { scale: calc(var(--depth) / (var(--depth) - 0.8889)); }
+}
+/* The cabin stands 2.9 u below the window, so the ground sinks by 2.9 u for every size it gains. */
+@keyframes pass-ground {
+  0% { transform: none; }
+  15% { transform: translateY(calc(0.149 * 2.9 * var(--u))) scale(1.04); }
+  35% { transform: translateY(calc(0.5 * 2.9 * var(--u))) scale(1.1); }
+  55% { transform: translateY(calc(1 * 2.9 * var(--u))) scale(1.2); }
+  72% { transform: translateY(calc(2 * 2.9 * var(--u))) scale(1.4); }
+  80% { transform: translateY(calc(2.5 * 2.9 * var(--u))) scale(1.5); }
+  88% { transform: translateY(calc(4.5 * 2.9 * var(--u))) scale(1.7); }
+  95%, 100% { transform: translateY(calc(8 * 2.9 * var(--u))) scale(2); }
+}
+@keyframes pass-trees {
+  22% { opacity: 1; }
+  30%, 100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes look-up {
+  0%, 78% { transform: none; }
+  95%, 100% { transform: translateY(calc(var(--end) - var(--start))); }
+}
+@keyframes cross-sky {
+  0% { transform: none; }
+  74%, 100% { transform: translateX(64vw); }
+}
+@keyframes rise-and-set {
+  0% { transform: none; animation-timing-function: ease-out; }
+  34% { transform: translateY(var(--noon)); animation-timing-function: ease-in; }
+  50% { background: #fff6d8; }
+  74%, 100% { transform: translateY(6svh); background: #ff8d66; }
+}
+@keyframes moonrise {
+  0%, 74% { transform: translateY(40svh); opacity: 0; }
+  90%, 100% { transform: none; opacity: 1; }
+}
+
+/* Whoever asked for less motion gets the same day without the walk: the picture changes its light and, at night, cuts to the window. */
+@media (prefers-reduced-motion: reduce) {
+  .high-clouds .cloud, .low-clouds .cloud, .birds, .birds i::before, .birds i::after { animation: none; }
+  .high-clouds .cloud { translate: calc(-30 * var(--u)); }
+  .high-clouds .cloud:nth-child(2) { translate: calc(12 * var(--u)); }
+  .high-clouds .cloud:nth-child(3) { translate: calc(32 * var(--u)); }
+  .low-clouds .cloud { translate: calc(20 * var(--u)); }
+  .low-clouds .cloud:nth-child(2) { translate: calc(-26 * var(--u)); }
+  .birds { translate: calc(14 * var(--u)); }
+  .sun { animation: none; left: 44vw; }
+  .front { animation-name: cut-trees; animation-timing-function: step-end; }
+  .plane { animation-name: cut-closer; animation-timing-function: step-end; }
+  .high-clouds, .low-clouds { animation-name: cut-closer, vanish; animation-timing-function: step-end, linear; }
+  .ground { animation-name: cut-ground; animation-timing-function: step-end; }
+  .stage { animation-name: cut-up; animation-timing-function: step-end; }
+}
+@keyframes cut-closer {
+  0% { scale: 1; }
+  88%, 100% { scale: calc(var(--depth) / (var(--depth) - 0.8889)); }
+}
+@keyframes cut-trees {
+  0% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+@keyframes cut-ground {
+  0% { transform: none; }
+  88%, 100% { transform: translateY(calc(8 * 2.9 * var(--u))) scale(2); }
+}
+@keyframes cut-up {
+  0% { transform: none; }
+  88%, 100% { transform: translateY(calc(var(--end) - var(--start))); }
+}
