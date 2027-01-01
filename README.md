@@ -6,9 +6,9 @@ Open it: https://krrish41.github.io/capstone-project1/
 
 ![Dawn: a small cabin between forest and snowy mountains, above it "I'm Krrish. a programmer."](.github/dawn.jpg)
 
-![Night: through the lit window of the cabin one sees a man at his computer](.github/night.jpg)
+![Night: a man at his computer behind the lit window of the cabin](.github/night.jpg)
 
-This was my first capstone project, in May 2025: a name on a lavender sky, two clouds, and a drawing of a man at a computer. I liked it too much to leave it as it was. In January 2027 the sky got a landscape, and the man got a house.
+This was my first capstone project, in May 2025: a name on a lavender sky, two clouds, and a drawing of a man at a computer. In January 2027 the sky got a landscape, and the man got a house.
 
 Three things can be touched: a cloud, five cans on a fence, and the lamp in the window.
 
